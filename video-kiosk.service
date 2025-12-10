@@ -1,0 +1,23 @@
+[Unit]
+Description=Raspberry Pi Video Kiosk
+# Wait for the desktop environment to load before starting
+After=graphical.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+# VLC needs to know which display to use (usually :0)
+Environment=DISPLAY=:0
+# Adjust the path if you place the script elsewhere
+ExecStart=/home/pi/play_video.sh
+Restart=always
+RestartSec=3
+
+# Standard output/error logging
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+# Start when the graphical desktop is ready
+WantedBy=graphical.target
